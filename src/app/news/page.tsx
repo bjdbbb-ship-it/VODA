@@ -6,7 +6,11 @@ export default function NewsPage() {
     // 타임존 이슈 해결: 현재 날짜(KST)를 YYYY-MM-DD 형식으로 가져와 문자열 비교
     const todayStr = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().split('T')[0];
     const newsArticles = articles
-        .filter((article) => article.category === "신규 위스키 소식" || article.category === "위스키 소식")
+        .filter((article) =>
+            article.category === "신규 위스키 소식" ||
+            article.category === "위스키 소식" ||
+            article.category === "뉴스/소식"
+        )
         .filter((article) => article.publishedAt <= todayStr)
         .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
@@ -60,7 +64,7 @@ export default function NewsPage() {
             </main>
 
             <footer className="py-8 bg-primary text-secondary/60 text-center text-sm border-t border-secondary/20">
-                <p>&copy; 2024 WhiskyVoda. All rights reserved.</p>
+                <p>&copy; 2026 WhiskyVoda. All rights reserved.</p>
             </footer>
         </div>
     );

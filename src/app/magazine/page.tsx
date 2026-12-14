@@ -14,7 +14,8 @@ export default function MagazinePage() {
         .filter((article) =>
             article.publishedAt <= todayStr &&
             article.category !== "위스키 소식" &&
-            article.category !== "신규 위스키 소식"
+            article.category !== "신규 위스키 소식" &&
+            article.category !== "뉴스/소식"
         )
         .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
@@ -50,7 +51,7 @@ export default function MagazinePage() {
             </main>
 
             <footer className="py-8 bg-primary text-secondary/60 text-center text-sm border-t border-secondary/20">
-                <p>&copy; 2024 WhiskyVoda. All rights reserved.</p>
+                <p>&copy; 2026 WhiskyVoda. All rights reserved.</p>
             </footer>
         </div>
     );

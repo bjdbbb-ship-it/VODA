@@ -215,9 +215,16 @@ export default function QuizPage() {
                 if (dist === 1) score += 80;
             }
 
-            // Region/Vibe Bonus
-            if (userProfile.vibe && (whisky.region.toLowerCase().includes(userProfile.vibe.toLowerCase()) ||
-                whisky.type.toLowerCase().includes(userProfile.vibe.toLowerCase()))) {
+            // Region/Vibe Bonus (supports both Korean and English region/type names)
+            const vibeKeywords: Record<string, string[]> = {
+                Islay: ["islay", "아일라"],
+                Speyside: ["speyside", "스페이사이드"],
+                Kentucky: ["kentucky", "켄터키", "버번", "bourbon"],
+                Highland: ["highland", "하이랜드"],
+            };
+            const targetKeywords = vibeKeywords[userProfile.vibe] || (userProfile.vibe ? [userProfile.vibe.toLowerCase()] : []);
+            const regionTypeText = `${whisky.region} ${whisky.type}`.toLowerCase();
+            if (targetKeywords.some(kw => regionTypeText.includes(kw))) {
                 score += 120;
             }
 

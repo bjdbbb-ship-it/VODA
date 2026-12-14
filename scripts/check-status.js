@@ -26,10 +26,10 @@ console.log('\nFirst date:', sorted[0]);
 console.log('Latest date:', sorted[sorted.length-1]);
 console.log('Last 10 unique dates:', sorted.slice(-10));
 
-// Check today
-const today = '2026-09-09';
+// Check today (KST)
+const today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().split('T')[0];
 const hasToday = dateMatches.some(d => d === today);
-console.log('\nHas today (2026-09-09):', hasToday);
+console.log(`\nHas today (${today}):`, hasToday);
 
 // Check how many articles are missing (from latest to today)
 const latest = sorted[sorted.length-1];

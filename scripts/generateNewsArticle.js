@@ -40,15 +40,18 @@ async function searchWhiskyNews() {
     if (!apiKey) throw new Error('SERPER_API_KEY 없음');
 
     const today = getKSTDate();
+    const [year, month] = today.split('-');
+    const monthNamesEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const currentMonthName = monthNamesEn[parseInt(month, 10) - 1] || 'December';
     // 신제품 출시 및 한정판 소식에 집중된 정교한 쿼리
     const queries = [
         `new whisky release announcement ${today}`,
         `latest limited edition whisky launch ${today}`,
-        `new expressions scotch bourbon release 2026`,
-        `whisky distillery new bottling news 2026`,
-        `upcoming whisky releases February 2026`,
+        `new expressions scotch bourbon release ${year}`,
+        `whisky distillery new bottling news ${year}`,
+        `upcoming whisky releases ${currentMonthName} ${year}`,
         `recent scotch whisky launch news`,
-        `limited release bourbon announcements 2026`
+        `limited release bourbon announcements ${year}`
     ];
 
     const allResults = [];

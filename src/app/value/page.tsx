@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 import { WhiskyImage } from "@/components/whisky/WhiskyImage";
 
 const DEFAULT_EX_RATES = {
-    USD: 1428,
-    EUR: 1710,
+    USD: 1325,
+    EUR: 1424,
 };
 
 export default function ValueAssessmentPage() {
@@ -67,9 +67,9 @@ export default function ValueAssessmentPage() {
         fetchRates();
     }, []);
 
-    // Dynamic Update System: Shows whiskies added today
+    // Dynamic Update System: Shows whiskies added today (KST)
     const getDailyUpdated = () => {
-        const todayStr = new Date().toISOString().split('T')[0];
+        const todayStr = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().split('T')[0];
         // 1. 오늘 날짜로 등록된 위스키 필터링
         const todayAdded = whiskies.filter(w => w.availableDate === todayStr);
 
@@ -204,7 +204,7 @@ export default function ValueAssessmentPage() {
                                 </span>
                             </div>
                             <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                                {dailyUnlocked.slice(-5).map((whisky) => (
+                                {dailyUnlocked.slice(0, 10).map((whisky) => (
                                     <div
                                         key={whisky.id}
                                         onClick={() => handleSearch(whisky.name)}

@@ -4,8 +4,8 @@ const path = require('path');
 const pContent = fs.readFileSync(path.join(__dirname, '../src/lib/whisky-pool.ts'), 'utf-8');
 const gContent = fs.readFileSync(path.join(__dirname, '../src/lib/global-data.ts'), 'utf-8');
 
-console.log('=== 가치판단(Value) 오늘의 업데이트 위스키 (2026-10-31) 검증 ===');
-const todayStr = '2026-10-31';
+const todayStr = process.argv[2] || new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().split('T')[0];
+console.log(`=== 가치판단(Value) 오늘의 업데이트 위스키 (${todayStr}) 검증 ===`);
 
 const matches = [...pContent.matchAll(/\{\s*id:\s*"([^"]+)"[\s\S]*?name:\s*"([^"]+)"[\s\S]*?availableDate:\s*"([^"]+)"[\s\S]*?basePrice:\s*(\d+)[\s\S]*?imageUrl:\s*"([^"]+)"/g)];
 
